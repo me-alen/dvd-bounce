@@ -1,6 +1,7 @@
 {
   "homepage": "https://uselessfun.github.io/dvd-bounce",
   "name": "dvd-bounce",
+  "description": "DVD Bounce",
   "version": "0.1.0",
   "private": true,
   "dependencies": {

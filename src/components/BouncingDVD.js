@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 
 const BouncingDVD = () => {
+  const logoSrc = `${process.env.PUBLIC_URL}/dvd-logo.svg`;
   const [position, setPosition] = useState({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
@@ -9,15 +10,13 @@ const BouncingDVD = () => {
   const [color, setColor] = useState(getRandomColor());
 
   // DVD logo dimensions
-  const logoWidth = 80;
-  const logoHeight = 60;
+  const logoWidth = 128;
+  const logoHeight = 79;
 
   function getRandomColor() {
-    return `rgb(
-      ${Math.random() * 156 + 100},
-      ${Math.random() * 156 + 100},
-      ${Math.random() * 156 + 100}
-    )`;
+    const hue = Math.floor(Math.random() * 360);
+
+    return `hsl(${hue}, 100%, 55%)`;
   }
 
   useEffect(() => {
@@ -78,13 +77,16 @@ const BouncingDVD = () => {
         transition: "transform 0.016s linear",
       }}
     >
-      <img
-        src="/dvd-logo.png"
-        alt="DVD Logo"
+      <div
+        role="img"
+        aria-label="DVD Logo"
         style={{
           width: "100%",
           height: "100%",
-          filter: `drop-shadow(0 0 10px ${color}) brightness(0) saturate(100%) invert(100%)`,
+          backgroundColor: color,
+          filter: `drop-shadow(0 0 10px ${color})`,
+          mask: `url("${logoSrc}") center / contain no-repeat`,
+          WebkitMask: `url("${logoSrc}") center / contain no-repeat`,
         }}
       />
     </div>

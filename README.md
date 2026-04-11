@@ -1,46 +1,77 @@
-# Getting Started with Create React App
+# DVD Bounce
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React app that recreates the classic bouncing DVD logo screensaver. The logo moves around the viewport, bounces off the window edges, and switches to a new vibrant color on every collision.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Bouncing DVD logo animation
+- Random vibrant color on each wall hit
+- SVG logo rendering through a CSS mask for crisp scaling
+- Dark full-screen background
+- App title, manifest name, and favicon set to DVD Bounce
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React 18
+- Create React App
+- JavaScript
+- CSS-in-JS styles inside the bouncing logo component
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+Install dependencies:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+```
 
-### `npm run build`
+Start the development server:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Open `http://localhost:3000` in your browser.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Build
 
-### `npm run eject`
+Create a production build:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+npm run build
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The optimized output is generated in the `build` folder.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Deploy
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+This project is configured for GitHub Pages with:
 
-## Learn More
+```json
+"homepage": "https://uselessfun.github.io/dvd-bounce"
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Deploy with:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run deploy
+```
+
+## Project Structure
+
+```text
+public/
+  dvd-logo.svg       DVD logo used for the animation and favicon
+  index.html         App shell and page metadata
+  manifest.json      Installable app metadata
+
+src/
+  components/
+    BouncingDVD.js   Animation, collision, and color logic
+  App.js             Full-screen app wrapper
+  index.tsx          React entry point
+```
+
+## Notes
+
+The bouncing logo uses `public/dvd-logo.svg` as a mask and paints it with a random HSL color. The color generator uses full saturation so each bounce stays bright and visible against the black background.
